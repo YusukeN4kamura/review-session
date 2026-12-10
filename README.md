@@ -63,6 +63,8 @@ Claude のカスタムスキルのアップロード画面で ZIP を選び、�
 
 ## 使い方
 
+段階2で `review-walkthrough` を実行するため、レビューを始める前に、そのスキルを実行する環境で対象リポジトリの PR の head（または対象ブランチ）をチェックアウトしてください。比較元の base も参照できる状態にします。GitHub 上の差分で段階1を先に始める場合は、段階2に入るまでに準備してください。同じ比較範囲で生成済みのウォークスルーがあれば再利用できます。
+
 Codex に `$review-session` を指定して、レビューしたい PR の URL や比較対象を伝えます。
 
 ```text
@@ -75,9 +77,11 @@ Claude Code では、レビュー対象のリポジトリで次のように呼�
 /review-session 現在のブランチと main の差分を一緒にレビューしたい
 ```
 
+各スキルを使う条件と、実行後に成果物を引き継ぐ手順は [各段階で使うスキル](SKILL.md#各段階で使うスキル) を参照してください。
+
 ### Claude Code で図解する
 
-更新入力を「省略」「明示的に解除」と切り替え、保存結果の違いを操作して確かめたい場合は、Anthropic 公式マーケットプレイスの `playground` が使えます。Claude Code で `/plugin install playground@claude-plugins-official` を実行し、「この二つの入力と保存結果を比較できる playground を作って」と依頼します。[playground の配布元](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground)
+更新入力を「省略」「明示的に解除」と切り替え、保存結果の違いを操作して確かめたい場合は、Anthropic が運営する Claude Code のマーケットプレイスの `playground` が使えます。Claude Code で `/plugin install playground@claude-plugins-official` を実行し、「この二つの入力と保存結果を比較できる playground を作って」と依頼します。[playground の配布元](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground)
 
 差分と影響範囲を一枚の HTML 資料で読み返す場合は、Claude Code でも `visual-explainer` が使えます。次の順で導入し、レビュー対象を指定します。[visual-explainer の配布元](https://github.com/nicobailon/visual-explainer)
 
@@ -89,18 +93,16 @@ Claude Code では、レビュー対象のリポジトリで次のように呼�
 
 ## 依存する補助スキル
 
-以下はレビューの各段階で優先して活用する**任意の補助スキル**です。いずれもこのリポジトリには同梱されず、`review-session` のインストール時に自動インストールされません。必要に応じて各入手先の手順で別途インストールしてください。
+導入が必要なのは `explain-diff`、`review-walkthrough`、`investigate-codebase` と、利用環境に合う視覚化スキルを少なくとも一つです。いずれも別配布です。レビューを始める前に、各スキルを利用できる状態にしてください。
 
-| スキル | 主な役割 | 入手先 |
-|---|---|---|
-| `explain-diff` | 差分の要約と着眼点の整理。独立した HTML 資料が必要な場合は `--html` | [Chris-Graffagnino/explain-diff](https://github.com/Chris-Graffagnino/explain-diff) |
-| `visual-explainer` | 構造・処理・変更・影響範囲を対応づけ、ブラウザで読み返せる HTML 図解を作る | [nicobailon/visual-explainer（Codex・Claude Code の導入手順）](https://github.com/nicobailon/visual-explainer) |
-| `playground` | Claude Code で入力を切り替え、結果を比較する対話型 HTML | [Anthropic 公式マーケットプレイス](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground) |
-| `visualize` | チャット内で代表例の分岐や参照関係を図解 | Visualize がある環境で使用。利用できない場合は Markdown 表またはテキスト図で提示 |
-| `review-walkthrough` | 変更を順番に確認するためのウォークスルー | [trailofbits/skills のスキル定義](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough/skills/review-walkthrough) |
-| `investigate-codebase` | 判定や未決着の論点に必要なコード上の事実調査 | [Data-System-School/agent-skills のスキル定義](https://github.com/Data-System-School/agent-skills/tree/main/investigate-codebase) |
-
-利用可能で対象に適合するスキルを、それぞれの呼び出し条件に従って使用します。明示指定が必要なスキルは、指定がない場合には利用を提案し、指定を待たずにレビューを進めます。補助スキルが利用できない場合は、理由と代替手段を示し、`review-session` の手順で進めます。詳しい使い分けは [SKILL.md の補助スキルの表](SKILL.md#進行管理と補助スキル) を参照してください。
+| スキル | 入手先 |
+|---|---|
+| `explain-diff` | [Chris-Graffagnino/explain-diff](https://github.com/Chris-Graffagnino/explain-diff) |
+| `visual-explainer` | [nicobailon/visual-explainer（Codex・Claude Code の導入手順）](https://github.com/nicobailon/visual-explainer) |
+| `playground` | [Anthropic が運営する Claude Code のマーケットプレイス](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground) |
+| `visualize` | 利用環境で提供される Visualize |
+| `review-walkthrough` | [trailofbits/skills のスキル定義](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough/skills/review-walkthrough) |
+| `investigate-codebase` | [Data-System-School/agent-skills のスキル定義](https://github.com/Data-System-School/agent-skills/tree/main/investigate-codebase) |
 
 ## 更新
 
