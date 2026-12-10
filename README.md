@@ -75,6 +75,18 @@ Claude Code では、レビュー対象のリポジトリで次のように呼�
 /review-session 現在のブランチと main の差分を一緒にレビューしたい
 ```
 
+### Claude Code で図解する
+
+更新入力を「省略」「明示的に解除」と切り替え、保存結果の違いを操作して確かめたい場合は、Anthropic 公式マーケットプレイスの `playground` が使えます。Claude Code で `/plugin install playground@claude-plugins-official` を実行し、「この二つの入力と保存結果を比較できる playground を作って」と依頼します。[playground の配布元](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground)
+
+差分と影響範囲を一枚の HTML 資料で読み返す場合は、Claude Code でも `visual-explainer` が使えます。次の順で導入し、レビュー対象を指定します。[visual-explainer の配布元](https://github.com/nicobailon/visual-explainer)
+
+```text
+/plugin marketplace add nicobailon/visual-explainer
+/plugin install visual-explainer@visual-explainer-marketplace
+/visual-explainer:diff-review HEAD~1..HEAD
+```
+
 ## 依存する補助スキル
 
 以下はレビューの各段階で優先して活用する**任意の補助スキル**です。いずれもこのリポジトリには同梱されず、`review-session` のインストール時に自動インストールされません。必要に応じて各入手先の手順で別途インストールしてください。
@@ -83,7 +95,8 @@ Claude Code では、レビュー対象のリポジトリで次のように呼�
 |---|---|---|
 | `explain-diff` | 差分の要約と着眼点の整理。独立した HTML 資料が必要な場合は `--html` | [Chris-Graffagnino/explain-diff](https://github.com/Chris-Graffagnino/explain-diff) |
 | `visual-explainer` | 構造・処理・変更・影響範囲を対応づけ、ブラウザで読み返せる HTML 図解を作る | [nicobailon/visual-explainer（Codex・Claude Code の導入手順）](https://github.com/nicobailon/visual-explainer) |
-| `visualize` | チャット内で代表例の分岐や参照関係を図解 | Visualize がある環境で使用。Claude Code 等で利用できない場合は Markdown 表またはテキスト図で提示 |
+| `playground` | Claude Code で入力を切り替え、結果を比較する対話型 HTML | [Anthropic 公式マーケットプレイス](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground) |
+| `visualize` | チャット内で代表例の分岐や参照関係を図解 | Visualize がある環境で使用。利用できない場合は Markdown 表またはテキスト図で提示 |
 | `review-walkthrough` | 変更を順番に確認するためのウォークスルー | [trailofbits/skills のスキル定義](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough/skills/review-walkthrough) |
 | `investigate-codebase` | 判定や未決着の論点に必要なコード上の事実調査 | [Data-System-School/agent-skills のスキル定義](https://github.com/Data-System-School/agent-skills/tree/main/investigate-codebase) |
 
