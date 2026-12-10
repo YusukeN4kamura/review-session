@@ -46,7 +46,18 @@ Codex に `$review-session` を指定して、レビューしたい PR の URL �
 $review-session この PR を一緒にレビューしたい: <PR の URL>
 ```
 
-使用できる場合は `explain-diff`、`visual-recap`、`investigate-codebase` などの補助スキルも活用します。これらは同梱されておらず、利用できない場合は `SKILL.md` の代替手順で進めます。
+## 依存する補助スキル
+
+以下はレビューの各段階で優先して活用する**任意の補助スキル**です。いずれもこのリポジトリには同梱されず、`review-session` のインストール時に自動インストールされません。必要に応じて各入手先の手順で別途インストールしてください。
+
+| スキル | 主な役割 | 入手先 |
+|---|---|---|
+| `explain-diff` | 差分の全体像の要約とレビューの着眼点の整理 | [Chris-Graffagnino/explain-diff](https://github.com/Chris-Graffagnino/explain-diff) |
+| `visual-recap` | 変更の構造や注目箇所の図解 | Agent Native：`npx @agent-native/core@latest skills add visual-recap` |
+| `review-walkthrough` | 変更を順番に確認するためのウォークスルー | [trailofbits/skills のスキル定義](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough/skills/review-walkthrough) |
+| `investigate-codebase` | 判定や未決着の論点に必要なコード上の事実調査 | [Data-System-School/agent-skills のスキル定義](https://github.com/Data-System-School/agent-skills/tree/main/investigate-codebase) |
+
+利用可能で対象に適合するスキルを、それぞれの呼び出し条件に従って使用します。明示指定が必要なスキルは、指定がない場合には利用を提案し、指定を待たずにレビューを進めます。補助スキルが利用できない場合は、理由と代替手段を示し、`review-session` の手順で進めます。詳しい使い分けは [SKILL.md の補助スキルの表](SKILL.md#進行管理と補助スキル) を参照してください。
 
 ## 更新
 
