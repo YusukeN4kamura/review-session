@@ -4,7 +4,7 @@ PR や Git 差分の共同レビューを、全体像の理解、全変更の認
 
 ## レビューの進め方
 
-1. **全体像の理解：** AI が全差分を分析し、変更目的・前後の動作・影響範囲を示してグループ（G）にまとめます。
+1. **全体像の理解：** 代表的な操作を変更前後で追い、条件を一つ変えると結果がどう変わるかを図や表で示します。影響を受ける利用先と根拠をたどり、次に確かめたい判断から変更グループ（G）を選べます。
 2. **全変更の認識と論点の確定：** AI が各グループの変更単位を一覧化し、提示前に必要な事実を可能な限り調査します。変更単位ごとに概要と根拠を示し、人間が見なくてよいと言えるかを判定します。言えない場合は、判断事項や未確認事項を論点候補（R）として示します。読み手が一つの変更単位を確認してから次へ進みます。その場で許容・指摘・修正方針などが決まった論点は判断済みとし、最後に未決着の論点一覧を確定します。
 3. **未決着の論点の調査と判断：** 未決着の論点だけを一つずつ扱います。事前調査の結果を再利用し、不足する証拠だけを追加で調べ、読み手が判断します。未決着の論点がなければ、この段階を省略して終了確認へ進みます。
 
@@ -53,7 +53,8 @@ $review-session この PR を一緒にレビューしたい: <PR の URL>
 | スキル | 主な役割 | 入手先 |
 |---|---|---|
 | `explain-diff` | 差分の全体像の要約とレビューの着眼点の整理 | [Chris-Graffagnino/explain-diff](https://github.com/Chris-Graffagnino/explain-diff) |
-| `visual-recap` | 変更の構造や注目箇所の図解 | Agent Native：`npx @agent-native/core@latest skills add visual-recap` |
+| `visualize` | チャット内で代表例の分岐や参照関係を図解 | 利用環境に Visualize がある場合に使用 |
+| `visual-recap` | 図表と対応する差分を独立したレビュー資料にまとめる | Agent Native：`npx @agent-native/core@latest skills add visual-recap` |
 | `review-walkthrough` | 変更を順番に確認するためのウォークスルー | [trailofbits/skills のスキル定義](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough/skills/review-walkthrough) |
 | `investigate-codebase` | 判定や未決着の論点に必要なコード上の事実調査 | [Data-System-School/agent-skills のスキル定義](https://github.com/Data-System-School/agent-skills/tree/main/investigate-codebase) |
 
