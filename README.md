@@ -89,18 +89,18 @@ Claude Code では、レビュー対象のリポジトリで次のように呼�
 
 ## 依存する補助スキル
 
-以下はレビューの各段階で優先して活用する**任意の補助スキル**です。いずれもこのリポジトリには同梱されず、`review-session` のインストール時に自動インストールされません。必要に応じて各入手先の手順で別途インストールしてください。
+段階1には視覚化スキルを少なくとも一つ、段階2には `review-walkthrough` を用意してください。ほかの補助スキルは任意です。いずれもこのリポジトリには同梱されず、`review-session` のインストール時に自動インストールされません。必要に応じて各入手先の手順で別途インストールしてください。
 
 | スキル | 主な役割 | 入手先 |
 |---|---|---|
 | `explain-diff` | 差分の要約と着眼点の整理。独立した HTML 資料が必要な場合は `--html` | [Chris-Graffagnino/explain-diff](https://github.com/Chris-Graffagnino/explain-diff) |
 | `visual-explainer` | 構造・処理・変更・影響範囲を対応づけ、ブラウザで読み返せる HTML 図解を作る | [nicobailon/visual-explainer（Codex・Claude Code の導入手順）](https://github.com/nicobailon/visual-explainer) |
 | `playground` | Claude Code で入力を切り替え、結果を比較する対話型 HTML | [Anthropic 公式マーケットプレイス](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground) |
-| `visualize` | チャット内で代表例の分岐や参照関係を図解 | Visualize がある環境で使用。利用できない場合は Markdown 表またはテキスト図で提示 |
+| `visualize` | チャット内で代表例の分岐や参照関係を図解 | Visualize がある環境で使用。Claude Code では HTML 図解も選択可能 |
 | `review-walkthrough` | 変更を順番に確認するためのウォークスルー | [trailofbits/skills のスキル定義](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough/skills/review-walkthrough) |
 | `investigate-codebase` | 判定や未決着の論点に必要なコード上の事実調査 | [Data-System-School/agent-skills のスキル定義](https://github.com/Data-System-School/agent-skills/tree/main/investigate-codebase) |
 
-利用可能で対象に適合するスキルを、それぞれの呼び出し条件に従って使用します。明示指定が必要なスキルは、指定がない場合には利用を提案し、指定を待たずにレビューを進めます。補助スキルが利用できない場合は、理由と代替手段を示し、`review-session` の手順で進めます。詳しい使い分けは [SKILL.md の補助スキルの表](SKILL.md#進行管理と補助スキル) を参照してください。
+差分が小さくても、段階1で視覚化スキルを使い、生成した図を提示します。段階2ではウォークスルーの各ステップを実差分と照合します。Claude Code で明示起動を求められたら、同じレビュー対象で `/review-walkthrough:review-walkthrough` を実行してください。資料ができたらその続きから進めます。実行できない場合はその段階で止まり、代替手順で続けるかを読み手が選べます。詳しい使い分けは [SKILL.md の補助スキルの表](SKILL.md#進行管理と補助スキル) を参照してください。
 
 ## 更新
 
