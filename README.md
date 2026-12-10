@@ -89,7 +89,7 @@ Claude Code では、レビュー対象のリポジトリで次のように呼�
 
 ## 依存する補助スキル
 
-`explain-diff`、視覚化スキルを少なくとも一つ、`review-walkthrough` を用意してください。ほかの補助スキルは任意です。いずれもこのリポジトリには同梱されず、`review-session` のインストール時に自動インストールされません。必要に応じて各入手先の手順で別途インストールしてください。
+`explain-diff`、視覚化スキルを少なくとも一つ、`review-walkthrough` を用意してください。コード上の事実を追加で確かめるときは `investigate-codebase` も必要です。いずれもこのリポジトリには同梱されず、`review-session` のインストール時に自動インストールされません。必要に応じて各入手先の手順で別途インストールしてください。
 
 | スキル | 主な役割 | 入手先 |
 |---|---|---|
@@ -100,7 +100,7 @@ Claude Code では、レビュー対象のリポジトリで次のように呼�
 | `review-walkthrough` | 変更を順番に確認するためのウォークスルー | [trailofbits/skills のスキル定義](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough/skills/review-walkthrough) |
 | `investigate-codebase` | 判定や未決着の論点に必要なコード上の事実調査 | [Data-System-School/agent-skills のスキル定義](https://github.com/Data-System-School/agent-skills/tree/main/investigate-codebase) |
 
-差分が小さくても、段階1では `explain-diff` の summary で変更内容をつかみ、視覚化スキルで図を作ります。段階2ではウォークスルーを実差分と照合し、`explain-diff` の expert が挙げた着眼点を各変更の調査に使います。Claude Code で明示起動を求められたら、同じレビュー対象で `/review-walkthrough:review-walkthrough` を実行してください。資料ができたらその続きから進めます。実行できない場合はその段階で止まり、代替手順で続けるかを読み手が選べます。詳しい使い分けは [SKILL.md の補助スキルの表](SKILL.md#進行管理と補助スキル) を参照してください。
+差分が小さくても、段階1では `explain-diff` の summary で変更内容をつかみ、視覚化スキルで図を作ります。段階2ではウォークスルーを実差分と照合し、`explain-diff` の expert が挙げた着眼点を各変更の調査に使います。Claude Code で明示起動を求められたら、同じレビュー対象で `/review-walkthrough:review-walkthrough` を実行してください。資料ができたらその続きから進めます。実行できない場合はその段階で止まり、代替手順で続けるかを読み手が選べます。段階2の判定にコード上の根拠が足りない場合は `investigate-codebase` で調べます。段階3で追加調査するのは、未決着の問いに不足する事実がある場合です。[各段階で使うスキル](SKILL.md#各段階で使うスキル)
 
 ## 更新
 
